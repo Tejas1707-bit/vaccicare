@@ -45,11 +45,15 @@ try {
 }
 
 mongoose.connect(process.env.MONGO_URI, {
-  serverSelectionTimeoutMS: 10000,
+  serverSelectionTimeoutMS: 15000,
   family: 4
 })
-.then(() => console.log('✅ MongoDB Connected Successfully!'))
-.catch((err) => console.log('❌ MongoDB Error:', err.message));
+.then(() => {
+  console.log('✅ MongoDB Connected Successfully!');
+})
+.catch((err) => {
+  console.error('❌ MongoDB Connection Failed:', err);
+});
 
 app.get('/', (req, res) => {
   res.json({ message: '💉 VacciCare Backend is Running!' });
